@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hawas Ice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#bfeaf6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --frost:#eaf8fc;
+  --ice:#cdeff8;
+  --glacier:#8fdcef;
+  --cyan:#17a9cf;
+  --teal:#0b6f91;
+  --deep:#0a3a52;
+  --ink:#0b3347;
+  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--frost);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* HERO */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:48px 24px 72px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 38%, #ffffff 0%, rgba(143,220,239,.75) 42%, transparent 75%),
+    linear-gradient(180deg,#bfeaf6 0%,var(--frost) 100%);
+  position:relative;overflow:hidden;
+}
+.stage{position:relative;width:min(62vw,280px);aspect-ratio:3/4;display:grid;place-items:center;margin-bottom:40px}
+.stage::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);
+  transform:translateX(-120%);
+  animation:sweep 2.4s .6s ease-out forwards;
+  pointer-events:none;mix-blend-mode:screen;
+}
+@keyframes sweep{to{transform:translateX(120%)}}
+.stage img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 28px 34px rgba(10,58,82,.35))}
+.placeholder{width:100%;height:100%}
+.pick{
+  position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);
+  font:400 .75rem var(--sans);letter-spacing:.04em;color:var(--teal);
+  background:none;border:1px solid rgba(11,111,145,.45);border-radius:999px;
+  padding:6px 16px;cursor:pointer;white-space:nowrap;
+}
+.pick:hover{color:var(--deep);border-color:var(--deep)}
+.hidden{display:none!important}
+
+.house{font-size:.85rem;letter-spacing:.32em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(3rem,13vw,6rem);line-height:1.02;color:var(--deep);
+}
+.sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,3.4vw,1.4rem);color:var(--teal);margin-top:10px}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:1px;height:34px;background:linear-gradient(var(--teal),transparent)}
+
+/* SECTIONS */
+section{padding:88px 24px}
+.wrap{max-width:620px;margin:0 auto}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,6vw,2.5rem);color:var(--deep);line-height:1.2;margin-bottom:28px}
+p+p{margin-top:1.2em}
+.story{background:var(--frost)}
+.story p{font-size:1.08rem}
+
+/* NOTES */
+.notes{background:var(--ice)}
+.pyramid{margin-top:36px;border-radius:4px;overflow:hidden}
+.tier{padding:30px 28px}
+.tier:nth-child(1){background:#7fd6ee;color:var(--deep)}
+.tier:nth-child(2){background:#17a9cf;color:#04202e}
+.tier:nth-child(3){background:#0b6f91;color:#eaf8fc}
+.tier h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;margin-bottom:2px}
+.tier small{display:block;font-size:.8rem;opacity:.8;margin-bottom:10px}
+.tier p{font-size:1.02rem;line-height:1.6;margin:0}
+.caption{font-size:.85rem;color:var(--teal);margin-top:14px}
+
+/* FACTS */
+.facts{background:var(--frost)}
+.facts table{width:100%;border-collapse:collapse}
+.facts th,.facts td{text-align:left;padding:14px 0;border-bottom:1px solid rgba(11,111,145,.25);font-weight:300;vertical-align:top}
+.facts th{font-family:var(--serif);font-weight:400;color:var(--deep);width:42%;padding-right:16px}
+
+@media (prefers-reduced-motion:reduce){.stage::after{animation:none;opacity:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="stage">
+    <img id="photo" class="hidden" alt="Hawas Ice bottle">
+    <svg id="placeholder" class="placeholder" viewBox="0 0 300 400" role="img" aria-label="Hawas Ice bottle illustration">
+      <defs>
+        <linearGradient id="glass" x1="0" x2="1">
+          <stop offset="0" stop-color="#5cc8e6"/><stop offset=".5" stop-color="#bff0fb"/><stop offset="1" stop-color="#4fb8da"/>
+        </linearGradient>
+      </defs>
+      <rect x="116" y="44" width="68" height="58" rx="4" fill="#b9c6d0"/>
+      <rect x="116" y="44" width="68" height="58" rx="4" fill="none" stroke="#8a9aa6"/>
+      <rect x="138" y="102" width="24" height="14" fill="#9fb0bc"/>
+      <rect x="74" y="116" width="152" height="240" rx="14" fill="url(#glass)"/>
+      <rect x="86" y="128" width="12" height="216" rx="6" fill="#fff" opacity=".55"/>
+      <rect x="108" y="206" width="84" height="70" rx="3" fill="#ffffff" opacity=".9"/>
+      <text x="150" y="238" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#0a3a52" letter-spacing="2">HAWAS</text>
+      <text x="150" y="258" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#0b6f91" letter-spacing="4">ICE</text>
+    </svg>
+    <button class="pick" id="pick" type="button">Add bottle photo</button>
+    <input type="file" id="file" accept="image/*" class="hidden">
+  </div>
+  <p class="house">Rasasi</p>
+  <h1>Hawas Ice</h1>
+  <p class="sub">Eau de Parfum</p>
+  <div class="scroll" aria-hidden="true"></div>
+</header>
+
+<section class="story">
+  <div class="wrap">
+    <h2>A gift for my sixteenth birthday</h2>
+    <p>This bottle came to me in October 2026, on my sixteenth birthday. It was a gift from Dhruv, Jr and Bumla, and it was easily one of the most thoughtful things I unwrapped that day.</p>
+    <p>Hawas Ice is exactly what its name promises: crisp, cold and full of energy. It opens like a sudden gust of winter air, with sparkling fruit and citrus, then settles into a clean, watery calm.</p>
+    <p>It is the fragrance I reach for when I want to feel fresh, awake and ready for anything. Every spray reminds me of the three people who picked it for me.</p>
+  </div>
+</section>
+
+<section class="notes">
+  <div class="wrap">
+    <h2>How it unfolds</h2>
+    <p>Bright and icy at first, then smooth and aquatic, finishing in a soft, musky warmth.</p>
+    <div class="pyramid">
+      <div class="tier"><h3>Opening</h3><small>The first few minutes</small><p>Apple, lemon, bergamot, cinnamon</p></div>
+      <div class="tier"><h3>Heart</h3><small>The next hour or two</small><p>Aquatic and marine notes</p></div>
+      <div class="tier"><h3>Dry-down</h3><small>The rest of the day</small><p>Ambergris, musk, soft woods</p></div>
+    </div>
+    <p class="caption">Notes as commonly listed for Hawas Ice.</p>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap">
+    <h2>The details</h2>
+    <table>
+      <tr><th scope="row">House</th><td>Rasasi</td></tr>
+      <tr><th scope="row">Concentration</th><td>Eau de Parfum</td></tr>
+      <tr><th scope="row">Family</th><td>Fresh aquatic</td></tr>
+      <tr><th scope="row">Added to my collection</th><td>October 2026</td></tr>
+      <tr><th scope="row">Given by</th><td>Dhruv, Jr and Bumla</td></tr>
+    </table>
+  </div>
+</section>
+
+<script>
+(function(){
+  // To make the photo permanent: paste your image as a data URL (or a file path
+  // such as "hawas-ice.jpg" placed beside this file) between the quotes.
+  var PHOTO = "";
+
+  var img = document.getElementById("photo");
+  var ph = document.getElementById("placeholder");
+  var pick = document.getElementById("pick");
+  var file = document.getElementById("file");
+
+  function show(src){
+    img.src = src;
+    img.classList.remove("hidden");
+    ph.classList.add("hidden");
+    pick.classList.add("hidden");
+  }
+
+  if (PHOTO) { show(PHOTO); return; }
+
+  try {
+    var saved = localStorage.getItem("hawas-photo");
+    if (saved) { show(saved); return; }
+  } catch(e) {}
+
+  pick.addEventListener("click", function(){ file.click(); });
+  file.addEventListener("change", function(){
+    var f = file.files && file.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      show(r.result);
+      try { localStorage.setItem("hawas-photo", r.result); } catch(e) {}
+    };
+    r.readAsDataURL(f);
+  });
+})();
+</script>
+</body>
+</html>
